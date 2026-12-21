@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Shop Registration</title>
+<style>
+body{background:#080810;color:white;font-family:Arial;padding:25px}
+.box{max-width:400px;margin:50px auto;background:#171322;padding:25px;border-radius:16px}
+h1{color:#c084fc;text-align:center}
+input,button{width:100%;padding:13px;margin:10px 0;box-sizing:border-box;border:0;border-radius:8px}
+input{background:#292337;color:white}
+button{background:#7900ff;color:white;font-weight:bold}
+a{color:#c084fc}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>💎 DIAMOND SHOP</h1>
+<h3>Create Account / রেজিস্ট্রেশন</h3>
+<form id="registerForm">
+<input id="name" placeholder="Your Name" required>
+<input id="email" type="email" placeholder="Email" required>
+<input id="password" type="password" minlength="10" placeholder="Password (10+ characters)" required>
+<button>Create Account</button>
+</form>
+<p id="message"></p>
+<a href="login.html">Already have an account? Login</a>
+</div>
+<script>
+document.getElementById("registerForm").onsubmit=async e=>{
+ e.preventDefault();
+ const res=await fetch("/api/register",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   name:name.value,
+   email:email.value,
+   password:password.value
+  })
+ });
+ const data=await res.json();
+ message.textContent=data.message||data.error;
+ if(res.ok) setTimeout(()=>location.href="login.html",1200);
+};
+</script>
+</body>
+</html>
