@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diamond Shop - Free Fire Top Up</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080810;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #11111d;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #33205c;
+    }
+
+    .logo {
+      color: #a855f7;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .wallet {
+      background: #7200ff;
+      padding: 10px 15px;
+      border-radius: 25px;
+    }
+
+    .hero {
+      margin: 18px;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #26005a, #100d20);
+      border: 1px solid #762bff;
+    }
+
+    .hero h1 {
+      font-size: 29px;
+      color: #c084fc;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .title {
+      margin: 25px 18px 15px;
+      color: #c084fc;
+      font-size: 22px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      padding: 0 18px;
+    }
+
+    .product {
+      background: #171322;
+      padding: 18px 12px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px solid #59309a;
+    }
+
+    .product .gem {
+      font-size: 35px;
+    }
+
+    .product h3 {
+      margin: 10px 0;
+    }
+
+    .price {
+      color: #c084fc;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      background: #7200ff;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 11px;
+      margin-top: 12px;
+      width: 100%;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 35px;
+      padding: 25px;
+      background: #11111d;
+      text-align: center;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">💎 DIAMOND SHOP</div>
+    <div class="wallet">৳ 0.00</div>
+  </header>
+
+  <section class="hero">
+    <h2>WELCOME TO</h2>
+    <h1>DIAMOND SHOP</h1>
+    <p>Free Fire Diamond Top-Up</p>
+    <p>দ্রুত, সহজ ও নিরাপদ সার্ভিস</p>
+    <button onclick="showMessage()">
+      TOP-UP NOW
+    </button>
+  </section>
+
+  <h2 class="title">💎 Popular Packages</h2>
+
+  <section class="products">
+
+    <div class="product">
+      <div class="gem">💎</div>
+      <h3>100 Diamonds</h3>
+      <div class="price">৳ 80</div>
+      <button onclick="buy('100 Diamonds')">
+        Buy Now
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="gem">💎</div>
+      <h3>210 Diamonds</h3>
+      <div class="price">৳ 160</div>
+      <button onclick="buy('210 Diamonds')">
+        Buy Now
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="gem">💎</div>
+      <h3>530 Diamonds</h3>
+      <div class="price">৳ 390</div>
+      <button onclick="buy('530 Diamonds')">
+        Buy Now
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="gem">💎</div>
+      <h3>1080 Diamonds</h3>
+      <div class="price">৳ 770</div>
+      <button onclick="buy('1080 Diamonds')">
+        Buy Now
+      </button>
+    </div>
+
+  </section>
+
+  <footer>
+    <h3>DIAMOND SHOP</h3>
+    <p>বাংলা + English Gaming Top-Up Store</p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function showMessage() {
+      alert("Welcome to Diamond Shop!");
+    }
+
+    function buy(packageName) {
+      alert(packageName + " selected!");
+    }
+  </script>
+
+</body>
+</html>
