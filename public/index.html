@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Shop Login</title>
+<style>
+body{background:#080810;color:white;font-family:Arial;padding:25px}
+.box{max-width:400px;margin:50px auto;background:#171322;padding:25px;border-radius:16px;border:1px solid #7733bb}
+h1{color:#c084fc;text-align:center}
+input,button{width:100%;padding:13px;margin:10px 0;border:0;border-radius:8px;box-sizing:border-box}
+input{background:#292337;color:white}
+button{background:#7900ff;color:white;font-weight:bold}
+a{color:#c084fc}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>💎 DIAMOND SHOP</h1>
+<h3>Login / লগইন</h3>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Email" required>
+<input id="password" type="password" placeholder="Password" required>
+<button>Login</button>
+</form>
+<p id="message"></p>
+<p>New User? <a href="register.html">Create Account</a></p>
+</div>
+<script>
+const API = location.origin + "/api";
+
+document.getElementById("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ const res=await fetch(API+"/login",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   email:email.value,
+   password:password.value
+  })
+ });
+ const data=await res.json();
+ if(!res.ok){
+  message.textContent=data.error;
+  return;
+ }
+ sessionStorage.setItem("token",data.token);
+ location.href=data.user.role==="admin"?"admin.html":"index.html";
+};
+</script>
+</body>
+</html>
