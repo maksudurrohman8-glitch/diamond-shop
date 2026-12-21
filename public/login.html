@@ -3,51 +3,318 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diamond Shop Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Shop | Free Fire Top Up</title>
+
 <style>
-body{background:#080810;color:white;font-family:Arial;padding:25px}
-.box{max-width:400px;margin:50px auto;background:#171322;padding:25px;border-radius:16px;border:1px solid #7733bb}
-h1{color:#c084fc;text-align:center}
-input,button{width:100%;padding:13px;margin:10px 0;border:0;border-radius:8px;box-sizing:border-box}
-input{background:#292337;color:white}
-button{background:#7900ff;color:white;font-weight:bold}
-a{color:#c084fc}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080810;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#151020;
+  padding:18px;
+  border-bottom:1px solid #7925c9;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:22px;font-weight:bold;color:#c084fc}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:12px;
+  font-size:14px;
+}
+.hero{
+  text-align:center;
+  padding:55px 15px;
+  background:linear-gradient(135deg,#190b32,#080810);
+}
+.hero h1{font-size:32px;color:#d8a5ff}
+.hero p{color:#ccc}
+.btn{
+  display:inline-block;
+  background:#8500ff;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+section{padding:25px 15px;max-width:950px;margin:auto}
+h2{text-align:center;color:#c084fc}
+.packages{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;
+}
+.package{
+  background:#171322;
+  border:1px solid #61319a;
+  padding:18px 10px;
+  border-radius:13px;
+  text-align:center;
+}
+.package h3{color:#d8a5ff}
+.price{font-size:20px;font-weight:bold}
+.package button{
+  width:100%;
+  margin-top:12px;
+  background:#7900ff;
+  color:white;
+  padding:10px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+}
+.package.selected{border:2px solid #d8a5ff}
+.order-box{
+  max-width:500px;
+  margin:25px auto;
+  background:#171322;
+  padding:22px;
+  border-radius:14px;
+  border:1px solid #7733bb;
+}
+input{
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  background:#292337;
+  color:white;
+  border:1px solid #59416f;
+  border-radius:8px;
+}
+.order-box button{
+  width:100%;
+  padding:13px;
+  background:#7900ff;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#message{
+  text-align:center;
+  color:#d8a5ff;
+  overflow-wrap:anywhere;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#151020;
+  color:#aaa;
+  margin-top:30px;
+}
+.small{font-size:13px;color:#aaa}
 </style>
 </head>
+
 <body>
-<div class="box">
-<h1>💎 DIAMOND SHOP</h1>
-<h3>Login / লগইন</h3>
-<form id="loginForm">
-<input id="email" type="email" placeholder="Email" required>
-<input id="password" type="password" placeholder="Password" required>
-<button>Login</button>
-</form>
-<p id="message"></p>
-<p>New User? <a href="register.html">Create Account</a></p>
+
+<header>
+  <div class="logo">💎 DIAMOND SHOP</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#packages">Packages</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>FREE FIRE DIAMOND TOP UP</h1>
+  <p>আপনার পছন্দের Diamond Package বেছে নিন।</p>
+  <a href="#packages" class="btn">Buy Diamonds</a>
 </div>
+
+<section id="packages">
+  <h2>💎 Diamond Packages</h2>
+  <p class="small" style="text-align:center">
+    নিচের প্যাকেজ থেকে আপনার পছন্দেরটি নির্বাচন করুন।
+  </p>
+  <div class="packages" id="packageList">
+    <p>প্যাকেজ লোড হচ্ছে...</p>
+  </div>
+</section>
+
+<section>
+  <h2>🛒 Place Your Order</h2>
+  <div class="order-box">
+    <form id="orderForm">
+      <p>নির্বাচিত প্যাকেজ:</p>
+      <h3 id="selectedPackage">কোনো প্যাকেজ নির্বাচন করা হয়নি</h3>
+
+      <input
+        id="playerUid"
+        type="text"
+        inputmode="numeric"
+        placeholder="Free Fire Player UID"
+        required
+      >
+
+      <button type="submit">Confirm Order</button>
+    </form>
+    <p id="message"></p>
+    <p class="small">
+      অর্ডার করতে আগে Login করতে হবে।
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h3>💎 DIAMOND SHOP</h3>
+  <p>Free Fire Diamond Top Up Website</p>
+  <p>© 2026 Diamond Shop. All Rights Reserved.</p>
+</footer>
+
 <script>
 const API = location.origin + "/api";
 
-document.getElementById("loginForm").onsubmit=async e=>{
- e.preventDefault();
- const res=await fetch(API+"/login",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({
-   email:email.value,
-   password:password.value
-  })
- });
- const data=await res.json();
- if(!res.ok){
-  message.textContent=data.error;
-  return;
- }
- sessionStorage.setItem("token",data.token);
- location.href=data.user.role==="admin"?"admin.html":"index.html";
-};
+let packages = [];
+let selectedPackage = null;
+
+const packageList = document.getElementById("packageList");
+const selectedText = document.getElementById("selectedPackage");
+const message = document.getElementById("message");
+
+function showMessage(text){
+  message.textContent = text;
+}
+
+async function loadPackages(){
+  try{
+    const response = await fetch(API + "/packages");
+    if(!response.ok) throw new Error("Package loading failed");
+
+    packages = await response.json();
+
+    packageList.innerHTML = "";
+
+    if(!packages.length){
+      packageList.textContent = "এখন কোনো প্যাকেজ পাওয়া যাচ্ছে না।";
+      return;
+    }
+
+    packages.forEach(pkg => {
+      const card = document.createElement("div");
+      card.className = "package";
+
+      const name = document.createElement("h3");
+      name.textContent = "💎 " + pkg.diamonds + " Diamonds";
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = "৳" + pkg.price;
+
+      const button = document.createElement("button");
+      button.textContent = "Select Package";
+
+      button.addEventListener("click", () => {
+        selectedPackage = pkg;
+        document.querySelectorAll(".package").forEach(el =>
+          el.classList.remove("selected")
+        );
+        card.classList.add("selected");
+
+        selectedText.textContent =
+          pkg.diamonds + " Diamonds - ৳" + pkg.price;
+
+        showMessage("");
+        document.getElementById("orderForm").scrollIntoView({
+          behavior:"smooth"
+        });
+      });
+
+      card.appendChild(name);
+      card.appendChild(price);
+      card.appendChild(button);
+      packageList.appendChild(card);
+    });
+
+  }catch(error){
+    packageList.textContent =
+      "প্যাকেজ লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।";
+  }
+}
+
+document.getElementById("orderForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const token = sessionStorage.getItem("token");
+
+  if(!token){
+    showMessage("আগে Login করুন। Login পেজে পাঠানো হচ্ছে...");
+    setTimeout(() => {
+      location.href = "login.html";
+    },1500);
+    return;
+  }
+
+  if(!selectedPackage){
+    showMessage("আগে একটি Diamond Package নির্বাচন করুন।");
+    return;
+  }
+
+  const uid = document.getElementById("playerUid").value.trim();
+
+  if(!/^[0-9]+$/.test(uid)){
+    showMessage("সঠিক Player UID লিখুন।");
+    return;
+  }
+
+  const button = event.submitter;
+  button.disabled = true;
+  button.textContent = "Processing...";
+
+  try{
+    const response = await fetch(API + "/orders",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + token
+      },
+      body:JSON.stringify({
+        packageId:selectedPackage.id,
+        playerUid:uid
+      })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      if(response.status === 401){
+        sessionStorage.removeItem("token");
+        showMessage("আপনার Login শেষ হয়েছে। আবার Login করুন।");
+        setTimeout(() => location.href="login.html",1500);
+      }else{
+        showMessage(data.error || "অর্ডার করা যায়নি।");
+      }
+      return;
+    }
+
+    showMessage("আপনার Order সফলভাবে জমা হয়েছে! Order ID: " + data.orderId);
+    document.getElementById("playerUid").value = "";
+
+  }catch(error){
+    showMessage("সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না।");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Confirm Order";
+  }
+});
+
+loadPackages();
 </script>
+
 </body>
 </html>
