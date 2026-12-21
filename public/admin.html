@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Shop Admin</title>
+<style>
+body{background:#080810;color:white;font-family:Arial;padding:18px}
+h1,h2{color:#c084fc}
+.panel{background:#171322;border:1px solid #63319c;border-radius:12px;padding:15px;margin:15px 0}
+button,select,input{padding:10px;margin:5px;border-radius:7px;border:0}
+button{background:#7900ff;color:white}
+input{background:#292337;color:white}
+.order{background:#242035;padding:12px;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>💎 DIAMOND SHOP</h1>
+<h2>Admin Dashboard</h2>
+<button onclick="loadOrders()">Refresh Orders</button>
+<button onclick="logout()">Logout</button>
+
+<div class="panel">
+<h2>Manage Packages</h2>
+<input id="packageName" placeholder="Package Name">
+<input id="packagePrice" type="number" min="0" placeholder="Price">
+<button onclick="addPackage()">Add Package</button>
+<p id="packageMessage"></p>
+</div>
+
+<div class="panel">
+<h2>All Orders</h2>
+<div id="orders">Loading...</div>
+</div>
+
+<script>
+const token=sessionStorage.getItem("token");
+const headers={
+ "Content-Type":"application/json",
+ "Authorization":"Bearer "+(token||"")
+};
+
+function logout(){
+ sessionStorage.removeItem("token");
+ location.href="login.html";
+}
+
+async function loadOrders(){
+ const res=await fetch("/api/admin/orders",{headers});
+ if(res.status===401||res.status===403){
+  alert("Admin access denied. Please login.");
+  logout();
+  return;
+ }
+ const data=await res.json();
+ orders.innerHTML="";
+ data.forEach(o=>{
+  const div=document.createElement("div");
+  div.className="order";
+  const info=document.createElement("p");
+  info.textContent=
+   "#"+o.id+" | "+o.name+" | "+o.package+
+   " | UID: "+o.player_uid+" | ৳"+o.price+
+   " | "+o.status;
+  const select=document.createElement("select");
+  ["pending","processing","completed","cancelled"].forEach(s=>{
+   const option=document.createElement("option");
+   option.value=s;
+   option.textContent=s;
+   if(s===o.status) option.selected=true;
+   select.appendChild(option);
+  });
+  const button=document.createElement("button");
+  button.textContent="Update";
+  button.onclick=()=>updateOrder(o.id,select.value);
+  div.append(info,select,button);
+  orders.appendChild(div);
+ });
+}
+
+async function updateOrder(id,status){
+ const res=await fetch("/api/admin/orders/"+id,{
+  method:"PATCH",headers,
+  body:JSON.stringify({status})
+ });
+ const data=await res.json();
+ alert(data.error||"Order updated");
+ loadOrders();
+}
+
+async function addPackage(){
+ const res=await fetch("/api/admin/packages",{
+  method:"POST",headers,
+  body:JSON.stringify({
+   name:packageName.value,
+   price:Number(packagePrice.value)
+  })
+ });
+ const data=await res.json();
+ packageMessage.textContent=data.error||"Package added";
+}
+
+if(!token) location.href="login.html";
+else loadOrders();
+</script>
+</body>
+</html>
